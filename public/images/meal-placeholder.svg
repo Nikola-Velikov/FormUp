@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title description">
+  <title id="title">Хранене без снимка</title>
+  <desc id="description">Неутрална илюстрация на чиния и прибори.</desc>
+  <rect width="640" height="480" fill="#edf5f0"/>
+  <circle cx="320" cy="240" r="132" fill="#ffffff" stroke="#bdd7c8" stroke-width="12"/>
+  <circle cx="320" cy="240" r="82" fill="#e1f0e7"/>
+  <path d="M126 120v240M104 120v94c0 28 44 28 44 0v-94M514 120v240M490 120c0 80 48 80 48 0" fill="none" stroke="#438263" stroke-width="15" stroke-linecap="round"/>
+  <path d="M282 236h76M320 198v76" stroke="#438263" stroke-width="14" stroke-linecap="round"/>
+</svg>
