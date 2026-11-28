@@ -666,12 +666,10 @@ function WorkoutCard({
             : historical
               ? "Завършена тренировка"
               : "Днешната тренировка"}{" "}
-          · {duration} мин
+          
         </span>
         <h3 style={{ fontSize: 25, margin: "11px 0 5px" }}>{title}</h3>
-        <p style={{ margin: "0 0 12px", color: "#d6e4db" }}>
-          {count} упражнения · {muscles?.join(" + ")}
-        </p>
+       
         {future && planned && (
           <div className="planned-exercises">
             {planned.exercises.map((exercise) => (
