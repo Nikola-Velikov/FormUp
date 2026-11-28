@@ -509,7 +509,7 @@ export async function searchFoods(userId: Types.ObjectId, query: string) {
   const sourceById = new Map(sourceMeals.map((meal) => [meal._id.toString(), meal]));
   const favoriteResults = favorites.map((favorite) => {
     type UiIngredient = { id: string; name: string; serving: string; quantity: number; preparation: string; calories: number; protein: number; carbs: number; fat: number; fiber: number };
-    const snapshot = favorite.snapshot as { nameBg?: string; category?: string; ingredients?: UiIngredient[]; illustrativeImageId?: string | null } | null;
+    const snapshot = favorite.snapshot as { nameBg?: string; category?: string; ingredients?: UiIngredient[]; illustrativeImageId?: string | null; privateImageId?: string | null } | null;
     const source = sourceById.get(favorite.referenceId);
     const sourceNutrient = (items: Array<{ nutrientId: string; amount: number | null }> | undefined, id: string) => items?.find((item) => item.nutrientId === id)?.amount ?? 0;
     const restoredIngredients: UiIngredient[] = (source?.ingredients ?? []).map((item: { foodId?: string | null; nameBg: string; quantity: number; unit: string; preparation?: string | null; nutrients?: Array<{ nutrientId: string; amount: number | null }> }, index: number) => ({
@@ -539,6 +539,7 @@ export async function searchFoods(userId: Types.ObjectId, query: string) {
         category: snapshot?.category ?? (source ? categoryMap[source.category] : undefined),
         ingredients,
         illustrativeImageId: snapshot?.illustrativeImageId ?? source?.illustrativeImageId?.toString() ?? null,
+        privateImageId: snapshot?.privateImageId ?? source?.privateImageId?.toString() ?? null,
       },
     };
   });

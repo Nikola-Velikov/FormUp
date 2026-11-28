@@ -96,7 +96,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       if (patch.favorite !== undefined) {
         const request = patch.favorite ? apiRequest("/api/favorites", {
           method: "POST",
-          body: JSON.stringify({ kind: "MEAL", referenceId: id, snapshot: { nameBg: current.name, category: current.category, ingredients: current.ingredients, illustrativeImageId: current.image.match(/^\/api\/food-images\/([a-f\d]{24})$/i)?.[1] ?? null } }),
+          body: JSON.stringify({ kind: "MEAL", referenceId: id, snapshot: { nameBg: current.name, category: current.category, ingredients: current.ingredients, illustrativeImageId: current.image.match(/^\/api\/food-images\/([a-f\d]{24})$/i)?.[1] ?? null, privateImageId: current.image.match(/^\/api\/files\/([a-f\d]{24})$/i)?.[1] ?? null } }),
         }) : apiRequest(`/api/favorites/by-reference/${id}`, { method: "DELETE" });
         void request.then(() => {
           setMeals((items) => items.map((meal) => meal.id === id ? { ...meal, favorite: patch.favorite } : meal));

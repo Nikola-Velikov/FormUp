@@ -202,7 +202,11 @@ test("бъдещият ден показва реална цел, таблото
   await page.getByRole("button", { name: /Любима пилешка купа/ }).click();
   const createMeal = page.waitForResponse((response) => response.url().endsWith("/api/meals") && response.request().method() === "POST");
   await page.getByRole("button", { name: "Добави в дневника", exact: true }).click();
-  expect((await createMeal).status()).toBe(201);
+  const createMealResponse = await createMeal;
+  expect(createMealResponse.status()).toBe(201);
+  const createdMeal = await createMealResponse.json();
+  const energy = createdMeal.data.totalNutrients.find((nutrient: { nutrientId: string; amount: number }) => nutrient.nutrientId === "energy")?.amount ?? 0;
+  expect(energy).toBeGreaterThan(0);
 });
 
 test("активната тренировка пази серии, часовник и таймер след презареждане", async ({ page }) => {
@@ -223,6 +227,10 @@ test("активната тренировка пази серии, часовн�
   expect(startResponse.status(), JSON.stringify(await startResponse.json())).toBe(201);
   await expect(page).toHaveURL(/\/app\/workout\/session\//, { timeout: 15_000 });
   await expect(page.getByRole("heading", { name: "Тестова силова тренировка", exact: true })).toBeVisible();
+
+  const replacementSelect = page.getByLabel("Замени Гоблет клек", { exact: true });
+  await expect(replacementSelect).toContainText("Напад назад");
+  await expect(replacementSelect).not.toContainText("reverse-lunge");
 
   await page.getByLabel("Тегло за серия 1", { exact: true }).fill("12.5");
   await page.getByLabel("Повторения за серия 1", { exact: true }).fill("8");

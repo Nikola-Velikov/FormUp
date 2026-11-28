@@ -13,7 +13,7 @@ import { useStore } from "./providers";
 import { Card, CardHead, EmptyState, Modal, PageIntro, Progress } from "./ui";
 
 type NutrientValue = { nutrientId: string; amount: number | null; unit: string };
-type FoodResult = { _id: string; foodId: string; nameBg: string; preparation?: string | null; standardQuantity: { value: number; unit: string }; nutrients: NutrientValue[]; dataSource: string; estimated: boolean; favoriteMeal?: { category?: MealCategory; ingredients?: FoodIngredient[]; illustrativeImageId?: string | null } };
+type FoodResult = { _id: string; foodId: string; nameBg: string; preparation?: string | null; standardQuantity: { value: number; unit: string }; nutrients: NutrientValue[]; dataSource: string; estimated: boolean; favoriteMeal?: { category?: MealCategory; ingredients?: FoodIngredient[]; illustrativeImageId?: string | null; privateImageId?: string | null } };
 type NutritionPlanData = { version: number; targets: { energyKcal: number | null; proteinG: number | null; carbohydratesG: number | null; fatG: number | null; fiberG: number | null; waterMl: number | null }; priorities: string[]; generationSource: string; effectiveDate: string };
 type Recommendation = { _id: string; nameBg: string; explanationBg: string; suggestedPortion?: string | null; relevantNutrients: string[]; status: string; localDate?: string | null };
 type ProgressData = { nutrition: { nutrients: NutrientValue[] } };
@@ -63,7 +63,11 @@ function AddMeal({ category, close }: { category: MealCategory; close: () => voi
     const ingredients = selected.favoriteMeal?.ingredients?.length
       ? selected.favoriteMeal.ingredients.map((item, index) => ({ ...item, id: `${selected.foodId}:${index}`, quantity: item.quantity * Number(servings) }))
       : [ingredient];
-    const image = selected.favoriteMeal?.illustrativeImageId ? `/api/food-images/${selected.favoriteMeal.illustrativeImageId}` : "/images/meal-placeholder.svg";
+    const image = selected.favoriteMeal?.illustrativeImageId
+      ? `/api/food-images/${selected.favoriteMeal.illustrativeImageId}`
+      : selected.favoriteMeal?.privateImageId
+        ? `/api/files/${selected.favoriteMeal.privateImageId}`
+        : "/images/meal-placeholder.svg";
     addMeal({ id: `new-${Date.now()}`, name: name.trim() || selected.nameBg, category, time: new Date().toLocaleTimeString("bg-BG", { hour: "2-digit", minute: "2-digit" }), date: localDate(), image, ingredients });
     close();
   };

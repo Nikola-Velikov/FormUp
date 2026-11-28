@@ -43,6 +43,7 @@ async function main() {
       category,
       ingredients,
       illustrativeImageId: source.illustrativeImageId?.toString() ?? null,
+      privateImageId: source.privateImageId?.toString() ?? null,
     };
     await favorite.save();
     updatedFavorites += 1;
@@ -51,15 +52,19 @@ async function main() {
     for (const candidate of candidates) {
       const energy = nutrientAmount(candidate.totalNutrients, "energy");
       const needsNutrition = energy <= 0;
-      const needsImage = Boolean(source.illustrativeImageId) && candidate.illustrativeImageId?.toString() !== source.illustrativeImageId?.toString();
+      const sourceImageId = source.illustrativeImageId?.toString() ?? source.privateImageId?.toString() ?? null;
+      const candidateImageId = candidate.illustrativeImageId?.toString() ?? candidate.privateImageId?.toString() ?? null;
+      const needsImage = Boolean(sourceImageId) && candidateImageId !== sourceImageId;
       if (!needsNutrition && !needsImage) continue;
       if (needsNutrition) {
         candidate.ingredients = source.ingredients as never;
         candidate.totalNutrients = source.totalNutrients as never;
         candidate.dataCompleteness = source.dataCompleteness;
       }
-      if (needsImage) candidate.illustrativeImageId = source.illustrativeImageId ?? null;
-      candidate.privateImageId = null;
+      if (needsImage) {
+        candidate.illustrativeImageId = source.illustrativeImageId ?? null;
+        candidate.privateImageId = source.illustrativeImageId ? null : source.privateImageId ?? null;
+      }
       candidate.foodScanId = null;
       candidate.notes = candidate.notes ? `${candidate.notes}\nПоправено от запазената рецепта.` : "Поправено от запазената рецепта.";
       await candidate.save();

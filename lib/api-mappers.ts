@@ -66,6 +66,7 @@ export function mapMeal(value: DbMeal): Meal {
 export function mealToApi(meal: Meal) {
   const consumedAt = new Date(`${meal.date}T${meal.time || "12:00"}:00`);
   const illustrativeImageId = meal.image.match(/^\/api\/food-images\/([a-f\d]{24})$/i)?.[1] ?? null;
+  const privateImageId = meal.image.match(/^\/api\/files\/([a-f\d]{24})$/i)?.[1] ?? null;
   const ingredients = meal.ingredients.map((item: FoodIngredient) => {
     const serving = item.serving.match(/^\s*(\d+(?:[.,]\d+)?)\s+(.+)$/);
     const baseQuantity = serving ? Number(serving[1].replace(",", ".")) : 1;
@@ -94,6 +95,7 @@ export function mealToApi(meal: Meal) {
     localDate: meal.date,
     timeZone: "Europe/Sofia",
     illustrativeImageId,
+    privateImageId,
     ingredients,
   };
 }
